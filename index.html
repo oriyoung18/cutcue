@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CutCue · Beat marker editor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="timing.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path d="M2 11v8M9 5v20M16 0v30M23 8v14M30 3v24M37 11v8" stroke="#c7f964" stroke-width="4"/></svg>CutCue</h1>
+    <div class="group"><button id="demo">Demo loop</button><button class="primary" id="import">＋ Open audio</button></div>
+    <input id="file" type="file" accept="audio/*" hidden>
+  </header>
+  <main>
+    <div class="line"><h2 id="track">Loading loop…</h2><span id="length"></span></div>
+    <section id="editor">
+      <div id="wave">
+        <canvas aria-hidden="true"></canvas>
+        <div id="markers"></div>
+        <div id="cursor"></div>
+        <input type="range" id="seek" min="0" max="1" step=".001" value="0" aria-label="Track position">
+      </div>
+      <div class="line controls">
+        <div class="group">
+          <button aria-label="Go to beginning" id="start">|◀</button>
+          <button aria-label="Play" id="play">▶</button>
+          <output id="time">00:00.000</output>
+        </div>
+        <div class="group">
+          <select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
+          <button id="mark" class="primary">＋ Add cue</button>
+        </div>
+      </div>
+    </section>
+    <div id="options">
+      <div class="group">
+        <button id="tap">Tap tempo</button>
+        <label><input type="number" min="30" max="300" value="120" id="tempo"> BPM</label>
+      </div>
+      <label>Snap <select id="snap"><option value="0">Off</option><option value="1" selected>1 beat</option><option value=".5">½ beat</option><option value="4">4 beats</option></select></label>
+      <button id="align">Set beat 1 here</button>
+      <small id="origin"></small>
+    </div>
+    <div class="line"><h3>Cue sheet <span id="count"></span></h3>
+      <div class="group"><button id="clear">Clear</button><button id="export">↓ CSV</button></div>
+    </div>
+    <div id="rows"></div>
+    <footer><span id="notice" role="status"></span><span>Space · Play / pause &nbsp; M · Add cue</span></footer>
+    <audio id="audio" preload="auto"></audio>
+  </main>
+</body>
+</html>
